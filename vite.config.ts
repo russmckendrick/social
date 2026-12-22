@@ -1,8 +1,16 @@
 /// <reference types="node" />
-import { defineConfig, type ViteDevServer } from 'vite'
+import { defineConfig, type PreviewServer, type ViteDevServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import type { IncomingMessage, ServerResponse } from 'http'
+import { proxy } from './server/proxy'
+
+function mountProxy(server: ViteDevServer | PreviewServer) {
+  server.middlewares.use('/api/proxy', async (req, res) => {
+    const response = await proxy(new URL(req.url || '/', 'http://localhost'))
+    res.writeHead(response.status, Object.fromEntries(response.headers))
+    res.end(Buffer.from(await response.arrayBuffer()))
+  })
+}
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -11,42 +19,8 @@ export default defineConfig({
     tailwindcss(),
     {
       name: 'cors-proxy',
-      configureServer(server: ViteDevServer) {
-        // Mount middleware specifically on /api/proxy
-        server.middlewares.use('/api/proxy', async (req: IncomingMessage, res: ServerResponse) => {
-          // req.url here is stripped of '/api/proxy', so it starts with /?url=...
-          const urlParam = new URL(req.url || '', `http://${req.headers.host}`).searchParams.get('url');
-          if (!urlParam) {
-            res.statusCode = 400;
-            res.end('Missing url parameter');
-            return;
-          }
-
-          console.log(`Proxying request to: ${urlParam}`);
-
-          try {
-            const fetchRes = await fetch(urlParam);
-
-            // Forward common headers
-            res.setHeader('Content-Type', fetchRes.headers.get('content-type') || 'text/plain');
-            res.setHeader('Access-Control-Allow-Origin', '*');
-
-            if (!fetchRes.ok) {
-              console.error(`Proxy upstream error: ${fetchRes.status}`);
-              res.statusCode = fetchRes.status;
-              res.end(await fetchRes.text());
-              return;
-            }
-
-            const buffer = await fetchRes.arrayBuffer();
-            res.end(Buffer.from(buffer));
-          } catch (error) {
-            console.error('Proxy Error:', error);
-            res.statusCode = 500;
-            res.end('Proxy Error');
-          }
-        });
-      }
+      configureServer: mountProxy,
+      configurePreviewServer: mountProxy,
     }
   ],
   build: {

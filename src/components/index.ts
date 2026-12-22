@@ -10,3 +10,4 @@ export { RecordsTile } from './RecordsTile';
 export { StatTile } from './StatTile';
 export { TileHeader } from './TileHeader';
 export { TunesTile } from './TunesTile';
+export { AppsTile } from './AppsTile';

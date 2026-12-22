@@ -1,17 +1,35 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 export type ColorScheme = 'light' | 'dark';
-
-const query = '(prefers-color-scheme: dark)';
-
-const subscribe = (onChange: () => void) => {
-  const media = window.matchMedia(query);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
+const media = window.matchMedia('(prefers-color-scheme: dark)');
+const subscribe = (notify: () => void) => {
+  media.addEventListener('change', notify);
+  return () => media.removeEventListener('change', notify);
 };
 
-const getSnapshot = (): ColorScheme => (window.matchMedia(query).matches ? 'dark' : 'light');
+export function useColorScheme() {
+  const dark = useSyncExternalStore(subscribe, () => media.matches);
+  const [override, setOverride] = useState(document.documentElement.dataset.preference);
+  const scheme: ColorScheme =
+    override === 'dark' || override === 'light' ? override : dark ? 'dark' : 'light';
+  const next = scheme === 'dark' ? 'light' : 'dark';
 
-// The page's colours come from CSS (prefers-color-scheme); this is only for
-// components that need the scheme in JS, such as the contribution heatmap.
-export const useColorScheme = () => useSyncExternalStore(subscribe, getSnapshot, (): ColorScheme => 'light');
+  useEffect(() => {
+    document.documentElement.dataset.theme = scheme;
+    const background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((tag) => tag.setAttribute('content', background));
+  }, [scheme]);
+
+  function toggle() {
+    setOverride(next);
+    try {
+      localStorage.setItem('russ.social.theme', next);
+    } catch {
+      /* Session only. */
+    }
+  }
+
+  return { scheme, next, toggle };
+}

@@ -40,7 +40,15 @@ export interface SocialLink {
   accent: AccentColor;
 }
 
+export interface AppLink {
+  href: string;
+  description: string;
+  icon: string;
+  glow: string;
+}
+
 export interface SiteConfig {
+  apps: AppLink[];
   title: string;
   sectionOrder: SectionType[];
   footer: {
@@ -100,16 +108,26 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   title: "Russ McKendrick",
+  apps: [
+    { href: 'https://russ.md/', description: 'Markdown notes', icon: '/apps/md.svg', glow: '#ffb83c' },
+    { href: 'https://tokenuse.app/', description: 'AI usage & costs', icon: '/apps/token.png', glow: '#ff7700' },
+    { href: 'https://azdocs.cloud/', description: 'Azure inventory', icon: '/apps/az.svg', glow: '#008cff' },
+    { href: 'https://sonibar.app/', description: 'Sonos controls', icon: '/apps/soni.png', glow: '#fe441f' },
+    { href: 'https://www.ai-commit.dev/', description: 'Git commits & reviews', icon: '/apps/aic.svg', glow: '#2c98ff' },
+    { href: 'https://www.ssl-toolkit.dev/', description: 'TLS diagnostics', icon: '/apps/ssl.svg', glow: '#de77ef' },
+    { href: 'https://terminal-svg.dev/', description: 'Terminal graphics', icon: '/apps/term.svg', glow: '#25dd8f' },
+    { href: 'https://www.russ.tools/', description: 'Developer utilities', icon: '/site-icons/russ-tools.svg', glow: '#6aea66' },
+  ],
   sectionOrder: ['links', 'blog', 'books', 'records', 'github'],
   footer: {
     text: "Made with ☕ and mass mass mass amounts of AI",
     showSource: true,
-    sourceUrl: "https://github.com/russmckendrick/russ-social"
+    sourceUrl: "https://github.com/russmckendrick/social"
   },
   author: {
     name: "Russ McKendrick",
-    headline: "Buys way too many vinyl records, writes a lot about tech & loves orchestration.",
-    image: "/sticker-clear.svg",
+    headline: "I build tools, write about tech and buy way too many vinyl records.",
+    image: "/avatars/russ-headphones-animated.svg",
     links: [
       {
         type: "blog",
@@ -132,17 +150,6 @@ export const siteConfig: SiteConfig = {
         iconColor: "#8b5cf6",
         size: "1x1",
         accent: "purple"
-      },
-      {
-        type: "tools",
-        group: "site",
-        href: "https://www.russ.tools/",
-        favicon: "/site-icons/russ-tools.svg",
-        text: "Russ Tools",
-        icon: { name: "Wrench", library: "lucide" },
-        iconColor: "#10b981",
-        size: "1x1",
-        accent: "green"
       },
       {
         type: "github",
@@ -422,7 +429,7 @@ export const siteConfig: SiteConfig = {
   },
   github: {
     username: "russmckendrick",
-    excludeRepos: ["russmckendrick", "blog", "russ-social"]
+    excludeRepos: ["russmckendrick", "blog", "russ-social", "social"]
   }
 };
 

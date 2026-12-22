@@ -1,7 +1,7 @@
 {
   "name": "Russ McKendrick",
   "short_name": "Russ McKendrick",
-  "description": "Buys way too many vinyl records, writes a lot about tech & loves orchestration.",
+  "description": "I build tools, write about tech and buy way too many vinyl records.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -14,8 +14,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#581c87",
-  "background_color": "#0f172a",
+  "theme_color": "#3146f6",
+  "background_color": "#090a0e",
   "display": "standalone",
   "start_url": "/",
   "scope": "/"

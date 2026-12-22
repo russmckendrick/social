@@ -1,65 +1,68 @@
-import React from 'react';
+import { useState } from 'react';
 import { siteConfig } from '../config';
-import type { Record as DiscogsRecord } from '../types/collection';
-import { formatShortDate, getHost } from '../utils/format';
+import type { ShelfRecord } from '../utils/collection';
+import { getHost } from '../utils/format';
+import { StatTile } from './StatTile';
 import { TileHeader } from './TileHeader';
 
-interface RecordsTileProps {
-  records: DiscogsRecord[];
+const { assetBaseUrl, linkBaseUrl } = siteConfig.recordWall;
+const cover = (record: ShelfRecord) =>
+  record.images_uri_release?.medium ? assetBaseUrl + record.images_uri_release.medium : undefined;
+const caption = (record: ShelfRecord) => record.release_name + ' by ' + record.release_artist;
+
+interface Props {
+  records: ShelfRecord[];
+  count?: number;
   loading: boolean;
 }
-
-const imageUrl = (record: DiscogsRecord) =>
-  `${siteConfig.recordWall.assetBaseUrl}${record.images_uri_release.medium}`;
-
-const recordUrl = (record: DiscogsRecord) =>
-  `${siteConfig.recordWall.linkBaseUrl}${record.uri_release}`;
-
-export const RecordsTile: React.FC<RecordsTileProps> = ({ records, loading }) => {
-  const latest = records.slice(0, 6);
-  const newest = latest[0];
-
+export function RecordsTile({ records, count, loading }: Props) {
+  const [hovered, setHovered] = useState<number>();
+  const [focused, setFocused] = useState<number>();
+  const index = hovered ?? focused;
+  const active = records[index ?? 0];
   return (
-    <section
-      aria-labelledby="records-heading"
-      className="tile flex flex-col gap-4 px-7 py-6 sm:col-span-2"
-    >
-      <TileHeader
-        id="records-heading"
-        title="New on the shelf"
-        href={siteConfig.recordWall.linkBaseUrl}
-        linkLabel={getHost(siteConfig.recordWall.linkBaseUrl)}
-      />
-      <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
-        {loading
-          ? Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="aspect-square animate-pulse rounded-xl bg-[var(--tile-sunken)]" />
-            ))
-          : latest.map((record) => (
-              <a
-                key={record.uri_release}
-                href={recordUrl(record)}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={`${record.release_name} — ${record.release_artist}`}
-                className="group block overflow-hidden rounded-xl"
-              >
-                <img
-                  src={imageUrl(record)}
-                  alt={`${record.release_name} by ${record.release_artist}`}
-                  className="aspect-square w-full bg-[var(--tile-sunken)] object-cover transition-transform duration-300 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </a>
-            ))}
-      </div>
-      {newest && (
-        <p className="text-sm text-[var(--muted)]">
-          Latest: <span className="font-medium text-[var(--fg)]">{newest.release_name}</span> by{' '}
-          {newest.release_artist}
-          {newest.date_added && `, added ${formatShortDate(newest.date_added)}`}
-        </p>
-      )}
-    </section>
+    <>
+      <StatTile
+        className={index === undefined ? 'count' : 'count spinning'}
+        href={linkBaseUrl}
+        count={count}
+        label="Vinyl records"
+        loading={loading}
+      >
+        <div className="disc" aria-hidden="true">
+          <i />
+        </div>
+        {active && cover(active) && (
+          <img
+            key={active.uri_release}
+            className="sleeve"
+            src={cover(active)}
+            alt=""
+            onError={(e) => (e.currentTarget.hidden = true)}
+          />
+        )}
+      </StatTile>
+      <section className="vinyl" aria-busy={loading}>
+        <TileHeader title="New on the shelf" href={linkBaseUrl} linkLabel={getHost(linkBaseUrl)} />
+        <div>
+          {records.map((record, i) => (
+            <a
+              key={record.uri_release}
+              href={linkBaseUrl + record.uri_release}
+              aria-label={caption(record)}
+              onPointerEnter={() => setHovered(i)}
+              onPointerLeave={() => setHovered(undefined)}
+              onFocus={() => setFocused(i)}
+              onBlur={() => setFocused(undefined)}
+            >
+              {cover(record) && (
+                <img src={cover(record)} alt="" onError={(e) => (e.currentTarget.hidden = true)} />
+              )}
+            </a>
+          ))}
+        </div>
+        <p>{active ? caption(active) : loading ? 'Loading records…' : 'Browse the record collection'}</p>
+      </section>
+    </>
   );
-};
+}

@@ -1,169 +1,72 @@
 import { useEffect, useState } from 'react';
-import { siteConfig, type Book, type SocialLink } from '../config';
-import type { BlogPost, Record as DiscogsRecord } from '../types/collection';
+import { getShelf } from '../utils/collection';
+import { siteConfig } from '../config';
+import type { BlogPost } from '../types/collection';
 import { fetchWithProxyFallback } from '../utils/fetch';
-import { stripHtml } from '../utils/format';
 
 const BLOG_NAMESPACE = 'https://www.russ.cloud/rss/ns';
 
-interface MixedContentState {
-  links: SocialLink[];
-  books: Book[];
-  records: DiscogsRecord[];
-  posts: BlogPost[];
-  contactHref?: string;
-  loading: boolean;
+async function loadRecords(signal: AbortSignal) {
+  const response = await fetchWithProxyFallback(siteConfig.recordWall.collectionUrl, signal, 'shelf');
+  if (!response.ok) throw new Error('Collection unavailable');
+  return getShelf(await response.json());
 }
 
-const initialState: MixedContentState = {
-  links: siteConfig.author.links,
-  books: siteConfig.bookShelf.books,
-  records: [],
-  posts: [],
-  contactHref: undefined,
-  loading: true,
-};
+async function loadPosts(signal: AbortSignal) {
+  const response = await fetchWithProxyFallback(siteConfig.blogFeed.feedUrl, signal);
+  if (!response.ok) throw new Error('Blog unavailable');
+  const feed = new DOMParser().parseFromString(await response.text(), 'text/xml');
+  if (feed.querySelector('parsererror')) throw new Error('Invalid blog feed');
+  const editor = feed.querySelector('channel > managingEditor')?.textContent;
+  const email = editor?.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0];
+  const posts: BlogPost[] = [];
+  for (const item of feed.querySelectorAll('item')) {
+    const title = item.querySelector('title')?.textContent?.trim();
+    const link = item.querySelector('link')?.textContent?.trim();
+    if (!title || !link?.startsWith('https://')) continue;
+    const field = (key: string) => item.getElementsByTagNameNS(BLOG_NAMESPACE, key)[0]?.textContent?.trim();
+    posts.push({
+      title,
+      link,
+      coverImage: field('coverImage') || field('ogImage') || link.replace(/\/$/, '') + '-og.png',
+      pubDate: item.querySelector('pubDate')?.textContent ?? '',
+      description: item.querySelector('description')?.textContent ?? '',
+    });
+    if (posts.length === 4) break;
+  }
+  return { posts, contactHref: email ? 'mailto:' + email : undefined };
+}
 
-const calculateReadTimeMinutes = (value: string) => {
-  const words = stripHtml(value).split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
-};
-
-const extractEmail = (value: string) => {
-  const match = value.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-  return match?.[0];
-};
-
-const getNamespacedText = (
-  element: Element,
-  namespace: string,
-  localName: string,
-) => {
-  return (
-    element.getElementsByTagNameNS(namespace, localName)[0]?.textContent?.trim() ?? ''
-  );
-};
+// Each source settles independently. Undefined is pending, null is unavailable.
+function useSource<T>(load: (signal: AbortSignal) => Promise<T>) {
+  const [value, setValue] = useState<T | null>();
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    load(signal)
+      .then((result) => {
+        if (!signal.aborted) setValue(result);
+      })
+      .catch((error) => {
+        if (!signal.aborted) {
+          console.warn(error);
+          setValue(null);
+        }
+      });
+    return () => controller.abort();
+  }, [load]);
+  return value;
+}
 
 export function useMixedContent() {
-  const [content, setContent] = useState<MixedContentState>(initialState);
-
-  useEffect(() => {
-    let isActive = true;
-
-    const loadContent = async () => {
-      let records: DiscogsRecord[] = [];
-      let posts: BlogPost[] = [];
-      let contactHref: string | undefined;
-
-      try {
-        const recordResponse = await fetchWithProxyFallback(
-          siteConfig.recordWall.collectionUrl,
-        );
-
-        if (recordResponse.ok) {
-          const recordData = await recordResponse.json();
-          if (Array.isArray(recordData)) {
-            records = recordData.filter(
-              (entry): entry is DiscogsRecord =>
-                entry != null && typeof entry === 'object' && 'uri_release' in entry,
-            );
-          } else {
-            console.warn('Records JSON was not an array; ignoring.');
-          }
-        }
-      } catch (error) {
-        console.error('Failed to load records', error);
-      }
-
-      try {
-        const feedResponse = await fetchWithProxyFallback(siteConfig.blogFeed.feedUrl);
-
-        if (feedResponse.ok) {
-          const xmlText = await feedResponse.text();
-          const parser = new DOMParser();
-          const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-
-          if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
-            console.warn('RSS feed failed to parse; skipping posts.');
-          } else {
-            const feedItems = Array.from(xmlDoc.querySelectorAll('item'));
-            const managingEditor =
-              xmlDoc.querySelector('channel > managingEditor')?.textContent?.trim() ?? '';
-
-            const email = extractEmail(managingEditor);
-            contactHref = email ? `mailto:${email}` : undefined;
-
-            posts = feedItems
-              .map((item): BlogPost | null => {
-                try {
-                  const link = item.querySelector('link')?.textContent?.trim() ?? '';
-                  const title = item.querySelector('title')?.textContent?.trim() ?? '';
-
-                  if (!link || !title) {
-                    return null;
-                  }
-
-                  const cleanLink = link.replace(/\/$/, '');
-                  const contentValue =
-                    item.querySelector('content\\:encoded')?.textContent?.trim() ??
-                    item.querySelector('description')?.textContent?.trim() ??
-                    '';
-                  const categories = Array.from(item.querySelectorAll('category'))
-                    .map((category) => category.textContent?.trim() ?? '')
-                    .filter(Boolean);
-                  const readingTimeValue = Number.parseInt(
-                    getNamespacedText(item, BLOG_NAMESPACE, 'readingTime'),
-                    10,
-                  );
-                  const coverImage =
-                    getNamespacedText(item, BLOG_NAMESPACE, 'coverImage') ||
-                    getNamespacedText(item, BLOG_NAMESPACE, 'ogImage') ||
-                    (cleanLink ? `${cleanLink}-og.png` : '');
-
-                  return {
-                    title,
-                    link,
-                    pubDate: item.querySelector('pubDate')?.textContent?.trim() ?? '',
-                    description: item.querySelector('description')?.textContent?.trim() ?? '',
-                    content: contentValue,
-                    categories,
-                    readTimeMinutes: Number.isFinite(readingTimeValue)
-                      ? Math.max(1, readingTimeValue)
-                      : calculateReadTimeMinutes(contentValue),
-                    coverImage: coverImage || undefined,
-                  };
-                } catch (itemError) {
-                  console.warn('Skipping malformed RSS item:', itemError);
-                  return null;
-                }
-              })
-              .filter((post): post is BlogPost => post !== null);
-          }
-        }
-      } catch (error) {
-        console.error('Failed to load blog posts', error);
-      }
-
-      if (!isActive) {
-        return;
-      }
-
-      setContent({
-        links: siteConfig.author.links,
-        books: siteConfig.bookShelf.books,
-        records,
-        posts,
-        contactHref,
-        loading: false,
-      });
-    };
-
-    loadContent();
-
-    return () => {
-      isActive = false;
-    };
-  }, []);
-
-  return content;
+  const blog = useSource(loadPosts);
+  const collection = useSource(loadRecords);
+  return {
+    posts: blog?.posts ?? [],
+    contactHref: blog?.contactHref,
+    loadingPosts: blog === undefined,
+    records: collection?.records ?? [],
+    count: collection?.count,
+    loadingRecords: collection === undefined,
+  };
 }

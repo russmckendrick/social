@@ -12,33 +12,45 @@
     
     <!-- Viewport and SEO -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Buys way too many vinyl records, writes a lot about tech & loves orchestration." />
+    <meta name="description" content="I build tools, write about tech and buy way too many vinyl records." />
     <meta name="author" content="Russ McKendrick" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.russ.social/" />
     <meta property="og:title" content="Russ McKendrick" />
-    <meta property="og:description" content="Buys way too many vinyl records, writes a lot about tech & loves orchestration." />
-    <meta property="og:image" content="https://www.russ.social/sticker-clear.svg" />
+    <meta property="og:description" content="I build tools, write about tech and buy way too many vinyl records." />
+    <meta property="og:image" content="https://www.russ.social/social-card.png" />
     
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Russ McKendrick wearing headphones, illustrated on a lime background" />
+
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://www.russ.social/" />
     <meta property="twitter:title" content="Russ McKendrick" />
-    <meta property="twitter:description" content="Buys way too many vinyl records, writes a lot about tech & loves orchestration." />
-    <meta property="twitter:image" content="https://www.russ.social/sticker-clear.svg" />
+    <meta property="twitter:description" content="I build tools, write about tech and buy way too many vinyl records." />
+    <meta property="twitter:image" content="https://www.russ.social/social-card.png" />
     
     <!-- Theme Colors (follow the visitor's OS light/dark setting) -->
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7e8eb" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d10" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e4e6ee" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a0e" />
     <meta name="msapplication-TileColor" content="#2e46e6" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/bricolage.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/sans.ttf" as="font" type="font/ttf" crossorigin />
+    <script>
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const theme = localStorage.getItem('russ.social.theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.dataset.preference = theme;
+        }
+      } catch { /* Follow the system if storage is disabled. */ }
+    </script>
 
     <title>Russ McKendrick</title>
   </head>

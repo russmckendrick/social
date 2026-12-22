@@ -1,11 +1,9 @@
-// Try the same-origin proxy first (avoids CORS on russ.cloud / russ.fm),
-// then fall back to fetching the URL directly.
-export const fetchWithProxyFallback = async (url: string) => {
-  const proxiedResponse = await fetch(`/api/proxy?url=${encodeURIComponent(url)}`).catch(() => null);
-
-  if (proxiedResponse?.ok) {
-    return proxiedResponse;
-  }
-
-  return fetch(url);
-};
+// Vite's static preview can return the SPA shell for a missing proxy route.
+export async function fetchWithProxyFallback(url: string, signal?: AbortSignal, view?: 'shelf') {
+  const params = new URLSearchParams({ url });
+  if (view) params.set('view', view);
+  const proxy = await fetch(`/api/proxy?${params}`, { signal }).catch(() => null);
+  if (proxy?.ok && !proxy.headers.get('content-type')?.includes('text/html')) return proxy;
+  signal?.throwIfAborted();
+  return fetch(url, { signal });
+}

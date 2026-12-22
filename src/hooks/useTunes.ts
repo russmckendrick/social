@@ -53,7 +53,7 @@ const parseFeed = (xmlText: string): Omit<TunesState, 'loading'> => {
         week: Number.isFinite(week) ? week : undefined,
       };
     })
-    .filter((week) => week.title && week.link);
+    .filter((week) => week.title && week.link.startsWith('https://'));
 
   // The latest week's cover and records come from the feed's blog: namespace
   // (blog:coverImage, and blog:album with the cover URL in its image attribute).

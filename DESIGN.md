@@ -1,45 +1,43 @@
-# Pulse Amplified
+# The Journal
 
-Russ Social is a personal showcase. Visitors should see Russ, his writing, his apps and his record collection together, with direct links to everything else. Keep content visible and avoid carousels, tabs and internal scrolling.
+Russ Social is a starting point for Russ McKendrick’s writing, music, apps, books and social feeds. Let the artwork and short headlines lead. Every section has a direct route to its source.
 
 ## Layout
 
-The named grid areas in `src/index.css` position the tiles rendered by `BentoGrid.tsx`. The board uses 95% of the viewport up to 1440px. Desktop gaps are 15px and corners are 26px. Below 1101px the gaps shrink to 10px.
+Use a centred page up to 1200px wide, with 90% width on desktop and 91% on phones. Separate sections with fine rules and 44px of space, reduced to 28px on phones.
 
-| Width | Arrangement |
+- **Masthead** — Set the name beside the animated portrait. Keep russ.cloud and russ.fm together below the name, underlined with outbound arrows. Preserve the SVG’s natural 1552 × 1254 proportions so both shoulders curve down to the rule above the social links. Keep the gaps inside the headphones transparent.
+- **Social feeds** — Show the service marks in their brand colours at rest. Use white variants for GitHub, Discogs and Medium on charcoal. Separate listening, writing and contact links with short rules on wide screens. Reveal the service name on hover and keyboard focus. End the row with the theme switch.
+- **Lead stories** — Pair the latest blog post and weekly listening feature with a fine vertical rule between them. Give the blog cover more space on desktop. Keep links to the blog and Tunes available if either feed fails.
+- **Apps & tools** — Show every configured app with its own artwork, domain and short description. Keep the icons still. Reveal the outbound arrow on hover and focus.
+- **New on the shelf** — Pair the linked sleeve and partially exposed record with the album title, artist and six selectable covers. Layer the captions in one grid cell so the tallest reserves space at each width. Only the current caption is visible and accessible. Keep a direct russ.fm link even if the feed fails.
+- **More writing and GitHub** — Place the next three posts beside the full contribution year, repository count and two featured repositories. Use five shades of grey for the calendar.
+- **Books** — Link each cover directly, newest first. Use the book index when a direct link is missing. The footer carries the credit and source link.
+
+| Width | Changes |
 | --- | --- |
-| Above 920px | Twelve columns. The profile and latest post split the first row 7/5. Social links span the second row. The counts and newest sleeves split 3/3/6. GitHub sits beside Tunes, followed by the full-width app dock, then writing beside books. |
-| 641–920px | Four columns. The profile, social links and dock each span the board. The post sits beside the records and counts. The app dock separates the GitHub and Tunes row from the writing and books row. |
-| Up to 640px | A single stack with the two counts side by side. Use 94% width, 20px corners and 16px padding. The social strip wraps to seven columns. The four-column dock follows Tunes and precedes writing. |
+| Above 1050px | Four app columns and one row of book covers. |
+| Up to 1050px | Two app columns and two rows of books. |
+| Up to 820px | Equal lead story columns. Stack more writing and GitHub. |
+| Up to 680px | Wrap social marks to eight per row. Stack the lead stories with a compact listening feature. Hide app descriptions. Put the vinyl picker above its caption. |
 
-The profile is a container. Its typography, portrait and hand-drawn marks scale together. Keep clear space above the grid so the headphones can break the top edge. The shirt must meet the lower edge. Only the lime backdrop clips the equaliser.
+## Typography and colour
 
-## Colour and type
+Use Georgia with Times New Roman and serif fallbacks for the name, headlines and record titles. Use locally hosted DM Sans 400 and 700 for text and controls. Small editorial labels and the record counter use a system monospace face.
 
 | CSS token | Light | Dark |
 | --- | --- | --- |
-| Page `--bg` | #E4E6EE | #090A0E |
-| Tile `--tile` | #FFFFFF | #17191F |
-| Inset `--soft` | #F4F5F7 | #282931 |
-| Text `--ink` | #121316 | #F6F6FC |
-| Secondary `--muted` | #5C6068 | #B2B4C1 |
-| Lime `--accent` | #D3FC44 | #D3FC44 |
-| Cobalt `--pop` | #3146F6 | #3146F6 |
+| Page `--bg` | #FAF9F6 | #18191A |
+| Text `--ink` | #1C1C1B | #F4F4F1 |
+| Secondary `--muted` | #615F5A | #B7B7B4 |
+| Divider `--line` | #DAD9D3 | #393A3B |
+| Section rule `--rule` | #474744 | #8A8A88 |
+| Inset `--soft` | #EDECE7 | #292A2B |
+| Icon surface `--app` | #FAF9F7 | #2D2E2F |
+| Fine edge `--edge` | #211F1514 | #FFFFFF1F |
 
-Use a small shadow in light mode and an inset hairline in dark mode. Keep the lime hero, ink record tile, cobalt book tile and photo overlays consistent across themes. Each app has its own glow colour in configuration. Social marks are monochrome until hover or focus.
+The first visit follows the operating system. The sun or moon button saves the visitor’s choice under `russ.social.theme`. The bootstrap in `index.html` sets the scheme before React paints. `useColorScheme` follows system changes until an explicit choice and keeps the browser colour, calendar and app artwork in sync.
 
-Use the locally hosted Bricolage Grotesque 800 for the name, counts and headings. Use DM Sans 400 and 700 for body copy and controls. Their open font licences live in `public/fonts`.
+## Interaction
 
-The first visit follows the operating system. The sun or moon button saves an explicit choice under `russ.social.theme`. The bootstrap in `index.html` sets the initial scheme before React paints. `useColorScheme` handles live system changes until the visitor chooses a theme and keeps the calendar and browser colour in sync.
-
-## Components and motion
-
-- **Profile** uses the transparent, self-animated SVG in `public/avatars/russ-headphones-animated.svg`. The blink and nod live inside the SVG. Clip the portrait to its dark outer contour without a sticker border. Keep the gaps inside the headphones transparent. The portrait stays fixed as the pointer moves. The page adds equaliser bars and white accents for the underline, rays and lower star.
-- **Find me** groups the social marks, then includes RSS, the feed contact and the theme button. Reveal service names on hover and keyboard focus. Keep accessible names on icon-only controls.
-- **Apps & tools** shows the complete set of product links. Use local artwork, a restrained coloured glow and short descriptions. Russ.MD and Token Use follow the selected theme for their artwork and glow. The active icon lifts and its neighbours grow slightly. Keep the GitHub link separate from the app links.
-- **Latest post and Tunes** use live covers with a bottom gradient, white titles and a cobalt badge. Keep the destination link usable when artwork or feeds are unavailable.
-- **Records** shows six recent sleeves. Hovering or focusing a sleeve updates the caption and the record count artwork. The record slides out on interaction. The latest three book covers fan over the book count.
-- **GitHub** fits the full contribution year to the available width, so its total describes the rendered data. Two repository links feature popular and recently active work.
-- **More writing and My books** show the next three posts and all configured books, newest first. When a book lacks a direct URL, link to the book index.
-
-Respect reduced motion in the page and in the SVG itself. All actions must be accessible without animation. Keep new rules in Tailwind's base and components layers.
+Keep the blink and nod inside the SVG. The shoulders stay still. Clicking a thumbnail or using the previous and next controls changes the cover, caption and link together. The left and right arrow keys move between focused covers. Preserve visible keyboard focus, accessible names and reduced motion support. Keep styles in Tailwind’s base and components layers.

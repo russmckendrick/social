@@ -7,8 +7,8 @@ import { useGitHub } from '../hooks/useGitHub';
 import { formatCount } from '../utils/format';
 
 const calendarTheme = {
-  light: ['#ecedf0', '#c9d0fb', '#8e9cf4', '#5468ec', '#2e46e6'],
-  dark: ['#282931', '#3c4070', '#565ba0', '#757cce', '#a3aef7'],
+  light: ['#edece7', '#b4b3af', '#7d7c79', '#494946', '#1c1c1b'],
+  dark: ['#292a2b', '#555657', '#878887', '#bcbcba', '#f4f4f1'],
 };
 
 export function GitHubTile({ scheme }: { scheme: ColorScheme }) {
@@ -16,8 +16,8 @@ export function GitHubTile({ scheme }: { scheme: ColorScheme }) {
   const { username } = siteConfig.github;
   const href = 'https://github.com/' + username;
   return (
-    <section className="chart">
-      <header>
+    <section className="chart" id="code">
+      <header className="section">
         <h2>
           <SiGithub /> GitHub
         </h2>

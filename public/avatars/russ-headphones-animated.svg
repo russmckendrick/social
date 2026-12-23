@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generator: visioncortex VTracer 1.0.0 -->
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254"><title>Russ McKendrick in headphones and a coral shirt</title><defs><clipPath id="portrait">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1552" height="1254" viewBox="0 0 1552 1254"><title>Russ McKendrick in headphones and a coral shirt</title><defs><clipPath id="portrait">
   <path clip-rule="evenodd" d="M 49 1254
     Q 105 1106 240 1029 C 289 1005 325 1004 382 967
     C 420 950 455 952 482 931 Q 502 924 517 915
@@ -1124,7 +1124,7 @@
 <path d="M786,54c2,1,2,1,2,1ZM670,72c2,1,2,1,2,1Z" fill="#F7F7F7"/>
 <path d="M509,19c2,1,2,1,2,1Zm-2,4c2,1,2,1,2,1Z" fill="#030303"/>
 </g>
-  <clipPath id="shoulders"><path d="M0 820 H490 V755 H1040 V820 H1254 V1254 H0 Z"/></clipPath>
+  <clipPath id="shoulders"><path d="M0 820 H490 V755 H1040 V820 H1552 V1254 H0 Z"/></clipPath>
   <clipPath id="head"><path d="M0 0H1254V777H1002 Q888 936 755 932 Q640 912 542 781H0Z"/></clipPath>
   <linearGradient id="leftLid"><stop stop-color="#ae4024"/><stop offset=".48" stop-color="#e46c44"/><stop offset="1" stop-color="#9c331c"/></linearGradient>
   <linearGradient id="rightLid"><stop stop-color="#e8784d"/><stop offset=".6" stop-color="#ffad78"/><stop offset="1" stop-color="#ffba85"/></linearGradient>
@@ -1149,7 +1149,19 @@
     85% {transform:translateY(2px) rotate(.3deg)}
   }
 </style>
-<g clip-path="url(#shoulders)"><use href="#art"/></g>
+<g clip-path="url(#shoulders)">
+  <use href="#art"/>
+  <!-- Continue the shirt past the traced edge. The shoulder tips mirror about x=776. -->
+  <g id="right-sleeve">
+    <path fill="#0D1113" d="M1226 993.7 Q1279 1013 1312 1029 Q1447 1106 1503 1254 H1240 L1245 1006 Z"/>
+    <path fill="#8EE3EF" d="M1215 994 Q1271 1012 1305 1030 C1347 1052 1410 1106 1440 1151 Q1471 1196 1487 1236 L1390 1144 L1242 1004 Z"/>
+    <path fill="#FB573A" d="M1229 1003 C1280 1018 1299 1029 1325 1048 C1396 1101 1454 1164 1493 1253 H1232 Z"/>
+    <path fill="#CE4528" d="M1224 1035 Q1258 1056 1296 1070 Q1268 1061 1224 1048 Z
+      M1210 1253 C1227 1214 1269 1101 1306 1087 Q1325 1085 1344 1110 C1354 1123 1326 1138 1311 1167 Q1285 1218 1277 1253 Z
+      M1361 1253 Q1370 1194 1398 1139 C1412 1152 1439 1199 1436 1253 Z"/>
+    <path fill="#251109" d="M1372 1254 Q1382 1210 1395 1171 L1387 1254 Z"/>
+  </g>
+</g>
 <g class="nod">
   <g clip-path="url(#head)"><use href="#art"/></g>
   <g class="lids">

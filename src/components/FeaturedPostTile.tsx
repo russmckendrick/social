@@ -1,23 +1,31 @@
-import { LuArrowUpRight, LuPenLine } from 'react-icons/lu';
-import { siteConfig } from '../config';
+import { useState } from 'react';
+import { LuArrowUpRight } from 'react-icons/lu';
 import type { BlogPost } from '../types/collection';
+import { formatShortDate } from '../utils/format';
 
-export function FeaturedPostTile({ post, loading }: { post?: BlogPost; loading: boolean }) {
+interface Props {
+  label: string;
+  post?: Pick<BlogPost, 'title' | 'link' | 'pubDate'>;
+  image?: string;
+  fallbackTitle: string;
+  fallbackUrl: string;
+}
+
+export function FeaturedPostTile({ label, post, image, fallbackTitle, fallbackUrl }: Props) {
+  const [failed, setFailed] = useState(false);
   return (
-    <a className="post feature" aria-busy={loading} href={post?.link || siteConfig.blogFeed.linkBaseUrl}>
-      {post?.coverImage && (
-        <img
-          src={post.coverImage}
-          fetchPriority="high"
-          alt=""
-          onError={(e) => (e.currentTarget.hidden = true)}
-        />
-      )}
-      <b>
-        <LuPenLine /> Latest post
-      </b>
-      <LuArrowUpRight />
-      <h2>{post?.title || (loading ? 'Loading…' : 'Read the blog')}</h2>
+    <a href={post?.link || fallbackUrl}>
+      <div className="photo">
+        {image && !failed && <img src={image} alt="" onError={() => setFailed(true)} />}
+      </div>
+      <div>
+        <small>
+          {label}
+          <span>{formatShortDate(post?.pubDate)}</span>
+          <LuArrowUpRight />
+        </small>
+        <h2>{post?.title || fallbackTitle}</h2>
+      </div>
     </a>
   );
 }

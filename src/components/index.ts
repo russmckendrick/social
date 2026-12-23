@@ -1,4 +1,3 @@
-export { BentoGrid } from './BentoGrid';
 export { BooksTile } from './BooksTile';
 export { ErrorBoundary } from './ErrorBoundary';
 export { FeaturedPostTile } from './FeaturedPostTile';
@@ -7,7 +6,5 @@ export { LinksTile } from './LinksTile';
 export { PostsTile } from './PostsTile';
 export { ProfileTile } from './ProfileTile';
 export { RecordsTile } from './RecordsTile';
-export { StatTile } from './StatTile';
 export { TileHeader } from './TileHeader';
-export { TunesTile } from './TunesTile';
 export { AppsTile } from './AppsTile';

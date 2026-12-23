@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-React social landing page for Russ McKendrick, deployed at https://www.russ.social/. It's a bento board of tiles: profile, latest blog post, record and book stats, newest records, social links, more posts, GitHub activity and books. Content is configuration-driven and partly fetched at runtime. It has light and dark themes that follow the visitor's OS setting.
+React social landing page for Russ McKendrick, deployed at https://www.russ.social/. The Journal layout brings together the profile, social feeds, lead stories, apps, interactive record shelf, recent posts, GitHub activity and books. Content is configuration-driven and partly fetched at runtime.
 
 ## Design System
 
@@ -17,7 +17,7 @@ When changing the site's visual language, update `DESIGN.md` in the same change 
 - **Framework**: React 19 with TypeScript
 - **Build tool**: Vite
 - **Styling**: Tailwind CSS v4, plus theme tokens in `src/index.css`
-- **Fonts**: Bricolage Grotesque (display) and Geist (body), loaded from Google Fonts in `index.html`
+- **Fonts** — Georgia with serif fallbacks for display, locally hosted DM Sans for body text and controls.
 - **Icons**: React Icons (Simple Icons, Lucide, FontAwesome) via `src/utils/icons.ts`
 - **GitHub heatmap**: `react-github-calendar`
 - **Hosting**: Cloudflare Pages, with a Pages Function at `functions/api/proxy.ts`
@@ -34,31 +34,28 @@ pnpm run deploy   # build and deploy with wrangler
 
 ## Layout
 
-`BentoGrid.tsx` renders one CSS grid: 1 column on phones, 2 from `sm`, 4 from `lg`, with rows at least 200px tall. Each tile sets its own span with Tailwind classes (`sm:col-span-2`, `lg:row-span-2`, `lg:col-span-4`). Tiles never scroll internally; they show a fixed slice and link out.
+`src/App.tsx` assembles the masthead, main sections and footer. Responsive styles in src/index.css stack the lead stories and record shelf on phones. See DESIGN.md for breakpoints, interactive states and design tokens.
 
 ## Components
 
 | Component | Purpose |
 |-----------|---------|
-| `BentoGrid.tsx` | Page grid and footer; wires data into tiles |
-| `ProfileTile.tsx` | Lime 2×2 tile: circular avatar, name, headline, buttons for `site` group links |
-| `FeaturedPostTile.tsx` | Latest blog post with cover image |
-| `StatTile.tsx` | Big-number tile (`invert` or `accent` tone) |
-| `RecordsTile.tsx` | Six newest records from russ.fm |
-| `TunesTile.tsx` | Latest "Listened to This Week" post, its album art and previous weeks |
-| `LinksTile.tsx` | Non-site links grouped by `group`, each with its handle, plus an email bar |
-| `PostsTile.tsx` | Next three blog posts |
-| `GitHubTile.tsx` | Contribution heatmap sized to fit, repo count, two featured repos |
-| `BooksTile.tsx` | All books, newest first |
-| `TileHeader.tsx` | Shared tile title and "host ↗" link |
-| `ErrorBoundary.tsx` | Wraps data-driven tiles so one failure doesn't blank the page |
+| ProfileTile | Animated portrait, name, site links and social row |
+| LinksTile | Social feeds in their brand colours, RSS, contact link and theme switch |
+| FeaturedPostTile | Shared lead story link for the blog and weekly listening post |
+| AppsTile | App directory with theme-aware icons |
+| RecordsTile | Six selectable sleeves, stable captions and a collection link |
+| PostsTile | Next three blog posts |
+| GitHubTile | Contribution heatmap, repository count and two featured repositories |
+| BooksTile | All books, newest first |
+| TileHeader | Shared section title and outbound link |
+| ErrorBoundary | Keeps a failing section from blanking the page |
 
 ## Theming
 
-- The site follows the visitor's OS light/dark setting, with no toggle and no stored preference.
-- Colours are CSS variables: `:root` holds light values, and `@media (prefers-color-scheme: dark)` overrides them. Components use `bg-[var(--tile)]`, `text-[var(--muted)]` and so on, and don't branch on theme.
-- If a component needs the scheme in JS (e.g. the heatmap's `colorScheme`), use `useColorScheme()` from `src/hooks/useColorScheme.ts`. It updates live when the OS setting changes.
-- Custom CSS in `index.css` lives in `@layer base` and `@layer components` so Tailwind utilities can override it. Unlayered rules beat utilities in v4.
+- The site follows the OS until the visitor chooses a theme. The bootstrap in index.html and useColorScheme share the russ.social.theme preference.
+- Define light tokens on :root and dark overrides on :root[data-theme='dark']. Use the current scheme for the heatmap and theme-specific artwork.
+- Keep custom styles in Tailwind's base and components layers so utilities can override them.
 
 ## Data Flow
 
@@ -77,18 +74,19 @@ pnpm run deploy   # build and deploy with wrangler
 
 ## Configuration (`src/config.ts`)
 
-- `author`: name, headline, sticker image and `links[]`. Each link has a `group` (`site`, `social`, `code`, `listening` or `writing`) and an optional `handle`. `site` links become pill buttons on the profile tile, and the rest are grouped in the links tile.
+- `author` holds the name, portrait and links. The site group appears under the name. Other groups supply the social row. Use iconColor and an optional darkIconColor for dark backgrounds.
+- `apps` lists each destination, description, icon and optional darkIcon.
 - `blogFeed`, `recordWall`: feed and collection URLs, plus the asset and link base URLs.
-- `bookShelf.books`: listed oldest first; the page reverses them. `bookShelf.allBooksUrl` is where "All books" and the book count tile link to (russ.cloud/books).
+- `bookShelf.books` is listed oldest first. The page reverses it and uses bookShelf.allBooksUrl for books without direct links.
 - `tunes`: `feedUrl` and `pageUrl` for the Tunes section.
 - `github`: `username` and `excludeRepos`.
-- `sectionOrder` and the per-section `header` and `itemSize` fields are left over from the old layout and aren't read by the current grid.
+- `sectionOrder` and the per-section `header` and `itemSize` fields are left over from the old layout and aren't read by The Journal.
 
 ## Development Tips
 
-- **Adding a tile:** create a component that uses the `tile` class and a `TileHeader`, give it grid spans, and place it in `BentoGrid.tsx`. Check the row arrangement at `sm` and `lg`, and document it in `DESIGN.md`.
-- **Adding a social link:** add an entry to `author.links` with a `group`, a `handle`, an icon (`simple`, `lucide` or `fa` library) and a brand `iconColor`. Check that the two columns in `LinksTile.tsx` stay balanced.
-- **Adding a colour:** add a token to `:root` and to the `prefers-color-scheme: dark` block in `index.css`.
+- Add sections to App.tsx and document visual changes in DESIGN.md. Check both themes and phone, tablet and desktop widths.
+- Add a social link to author.links with its group, accessible name, icon and brand colour. Check the wrapped row on mobile.
+- Add new colour tokens to the light and dark blocks in src/index.css.
 
 ## Deployment
 

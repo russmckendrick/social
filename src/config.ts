@@ -22,8 +22,7 @@ export interface IconConfig {
   library: IconLibrary;
 }
 
-// 'site' links are Russ's own sites, promoted to buttons on the profile tile;
-// the rest are grouped in the "Find me elsewhere" tile.
+// Site links sit below Russ's name. Other groups form the social row.
 export type LinkGroup = 'site' | 'social' | 'code' | 'listening' | 'writing';
 
 export interface SocialLink {
@@ -36,6 +35,7 @@ export interface SocialLink {
   favicon?: string;
   icon: IconConfig;
   iconColor: string;
+  darkIconColor?: string;
   size: CardSize;
   accent: AccentColor;
 }
@@ -45,8 +45,6 @@ export interface AppLink {
   description: string;
   icon: string;
   darkIcon?: string;
-  glow: string;
-  darkGlow?: string;
 }
 
 export interface SiteConfig {
@@ -111,18 +109,18 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   title: "Russ McKendrick",
   apps: [
-    { href: 'https://russ.md/', description: 'Markdown notes', icon: '/apps/md.svg', darkIcon: '/apps/md-dark.svg', glow: '#c4432e', darkGlow: '#f0705a' },
-    { href: 'https://tokenuse.app/', description: 'AI usage & costs', icon: '/apps/token.svg', glow: '#6247e5', darkGlow: '#ff9a4d' },
-    { href: 'https://azdocs.cloud/', description: 'Azure inventory', icon: '/apps/az.svg', glow: '#0b84dc' },
-    { href: 'https://sonibar.app/', description: 'Sonos controls', icon: '/apps/soni.svg', glow: '#f0764a' },
-    { href: 'https://www.ai-commit.dev/', description: 'Git commits & reviews', icon: '/apps/aic.svg', glow: '#66f5cf' },
-    { href: 'https://www.ssl-toolkit.dev/', description: 'TLS diagnostics', icon: '/apps/ssl.svg', glow: '#7f6bff' },
-    { href: 'https://terminal-svg.dev/', description: 'Terminal graphics', icon: '/apps/term.svg', glow: '#f0583e' },
-    { href: 'https://www.russ.tools/', description: 'Developer utilities', icon: '/site-icons/russ-tools.svg', glow: '#ef6435' },
+    { href: 'https://russ.md/', description: 'Markdown notes', icon: '/apps/md.svg', darkIcon: '/apps/md-dark.svg' },
+    { href: 'https://tokenuse.app/', description: 'AI usage & costs', icon: '/apps/token.svg' },
+    { href: 'https://azdocs.cloud/', description: 'Azure inventory', icon: '/apps/az.svg' },
+    { href: 'https://sonibar.app/', description: 'Sonos controls', icon: '/apps/soni.svg' },
+    { href: 'https://www.ai-commit.dev/', description: 'Git commits & reviews', icon: '/apps/aic.svg' },
+    { href: 'https://www.ssl-toolkit.dev/', description: 'TLS diagnostics', icon: '/apps/ssl.svg' },
+    { href: 'https://terminal-svg.dev/', description: 'Terminal graphics', icon: '/apps/term.svg' },
+    { href: 'https://www.russ.tools/', description: 'Developer utilities', icon: '/site-icons/russ-tools.svg' },
   ],
   sectionOrder: ['links', 'blog', 'books', 'records', 'github'],
   footer: {
-    text: "Made with ☕ and mass mass mass amounts of AI",
+    text: "Built by Russ McKendrick with help from AI",
     showSource: true,
     sourceUrl: "https://github.com/russmckendrick/social"
   },
@@ -161,6 +159,7 @@ export const siteConfig: SiteConfig = {
         text: "GitHub",
         icon: { name: "github", library: "simple" },
         iconColor: "#1d1d1f",
+        darkIconColor: "#ffffff",
         size: "1x1",
         accent: "gray"
       },
@@ -238,6 +237,7 @@ export const siteConfig: SiteConfig = {
         text: "Medium",
         icon: { name: "medium", library: "simple" },
         iconColor: "#1d1d1f",
+        darkIconColor: "#ffffff",
         size: "1x1",
         accent: "gray"
       },
@@ -260,6 +260,7 @@ export const siteConfig: SiteConfig = {
         text: "Discogs",
         icon: { name: "discogs", library: "simple" },
         iconColor: "#1d1d1f",
+        darkIconColor: "#ffffff",
         size: "1x1",
         accent: "gray"
       },

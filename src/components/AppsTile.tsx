@@ -1,29 +1,27 @@
-import type { CSSProperties } from 'react';
-import type { ColorScheme } from '../hooks/useColorScheme';
+import { LuArrowUpRight } from 'react-icons/lu';
 import { siteConfig } from '../config';
+import type { ColorScheme } from '../hooks/useColorScheme';
 import { getHost } from '../utils/format';
 import { TileHeader } from './TileHeader';
 
 export function AppsTile({ scheme }: { scheme: ColorScheme }) {
-  const dark = scheme === 'dark';
   return (
-    <section className="projects">
+    <section id="apps" className="directory">
       <TileHeader
         title="Apps & tools"
         href={`https://github.com/${siteConfig.github.username}?tab=repositories`}
-        linkLabel="GitHub"
+        linkLabel="All repositories"
       />
-      <div>
-        {siteConfig.apps.map(({ href, description, icon, darkIcon, glow, darkGlow }, index) => (
-          <article key={href} style={{ '--glow': dark && darkGlow ? darkGlow : glow, '--order': index } as CSSProperties}>
-            <a href={href} aria-label={`${getHost(href)} — ${description}`}>
-              <img src={dark && darkIcon ? darkIcon : icon} alt="" />
-              <span>
-                {getHost(href)}
-                <small>{description}</small>
-              </span>
-            </a>
-          </article>
+      <div className="apps">
+        {siteConfig.apps.map(({ href, description, icon, darkIcon }) => (
+          <a key={href} href={href} title={description} aria-label={`${getHost(href)} — ${description}`}>
+            <img alt="" src={scheme === 'dark' && darkIcon ? darkIcon : icon} />
+            <span>
+              {getHost(href)}
+              <small>{description}</small>
+            </span>
+            <LuArrowUpRight />
+          </a>
         ))}
       </div>
     </section>

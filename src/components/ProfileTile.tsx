@@ -1,48 +1,27 @@
-import { LuArrowUpRight, LuCloud, LuDisc3 } from 'react-icons/lu';
+import { LuArrowUpRight } from 'react-icons/lu';
 import { siteConfig } from '../config';
+import type { useColorScheme } from '../hooks/useColorScheme';
 import { getHost } from '../utils/format';
+import { LinksTile } from './LinksTile';
 
-const levels = Array.from({ length: 57 }, (_, i) => ({
-  height: `${14 + Math.abs(Math.cos(i * 0.23) * 26 + Math.sin(i * 2) * 15 + Math.sin(i * 0.5) * 25)}%`,
-  animationDelay: `-${(i * 0.13) % 1.7}s`,
-}));
+const { author } = siteConfig;
+const sites = author.links.filter(({ group }) => group === 'site');
 
-export function ProfileTile() {
-  const { name, headline, image, links } = siteConfig.author;
-  const [first, ...last] = name.split(' ');
+export function ProfileTile({ email, theme }: { email?: string; theme: ReturnType<typeof useColorScheme> }) {
   return (
-    <section className="profile" aria-label={name}>
-      <div className="halo" aria-hidden="true">
-        <div className="levels">
-          {levels.map((style, i) => (
-            <i key={i} style={style} />
-          ))}
-        </div>
-      </div>
-      <img className="avatar" src={image} alt="" fetchPriority="high" />
-      <div className="bio">
-        <h1>
-          {first} <span>{last.join(' ')}</span>
-        </h1>
-        <p>{headline}</p>
-      </div>
-      <div className="sites">
-        {links
-          .filter((link) => link.group === 'site')
-          .map((link) => (
-            <a key={link.type} href={link.href}>
-              {link.type === 'records' ? <LuDisc3 /> : <LuCloud />}
-              {getHost(link.href)} <LuArrowUpRight />
+    <header>
+      <img className="portrait" src={author.image} alt="" width="1552" height="1254" fetchPriority="high" />
+      <div className="identity">
+        <h1>{author.name}</h1>
+        <nav className="links" aria-label="My sites">
+          {sites.map(({ href, text }) => (
+            <a key={href} href={href} title={text}>
+              {getHost(href)} <LuArrowUpRight aria-hidden="true" />
             </a>
           ))}
+        </nav>
       </div>
-      <svg className="flair" viewBox="0 0 800 360" fill="none" aria-hidden="true">
-        <g stroke="#fff" strokeLinecap="round" strokeWidth="8">
-          <path d="M488 78l-24 -21M511 61l-7 -33M470 99l-29 -6" />
-          <path d="M22 196q154 -29 366 -12q-220 -3 -263 20" strokeWidth="5" transform="translate(20 -8)" />
-        </g>
-        <path d="M436 231q-5 27 -29 35q29 1 36 26q1 -27 28 -34q-27 -3 -35 -27Z" fill="#fff" />
-      </svg>
-    </section>
+      <LinksTile email={email} theme={theme} />
+    </header>
   );
 }

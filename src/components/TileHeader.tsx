@@ -7,7 +7,7 @@ interface TileHeaderProps {
 }
 export function TileHeader({ title, href, linkLabel }: TileHeaderProps) {
   return (
-    <header>
+    <header className="section">
       <h2>{title}</h2>
       <a href={href}>
         {linkLabel} <LuArrowUpRight />

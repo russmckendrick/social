@@ -31,8 +31,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     }
 
     return (
-      <div className="tile px-4 py-3 text-sm text-[var(--muted)]">
-        This section is taking a break.
+      <div className="px-4 py-3 text-sm text-[var(--muted)]">
+        This section is temporarily unavailable.
       </div>
     );
   }

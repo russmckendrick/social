@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { LuArrowUpRight as Out, LuArrowRight, LuArrowLeft, LuDisc3 } from 'react-icons/lu';
 import { siteConfig } from '../config';
 import type { ShelfRecord } from '../utils/collection';
@@ -10,6 +10,13 @@ const host = getHost(recordWall.linkBaseUrl);
 const album = (record: ShelfRecord) => recordWall.assetBaseUrl + record.images_uri_release.medium;
 const url = (record: ShelfRecord) => recordWall.linkBaseUrl + record.uri_release;
 const recordLabel = (record: ShelfRecord) => record.release_name + ' by ' + record.release_artist;
+
+// The mobile covers are direct album links. Desktop covers select a preview instead.
+const mobile = window.matchMedia('(max-width: 680px)');
+function subscribe(notify: () => void) {
+  mobile.addEventListener('change', notify);
+  return () => mobile.removeEventListener('change', notify);
+}
 
 function Sleeve({ record }: { record: ShelfRecord }) {
   const [failed, setFailed] = useState(false);
@@ -23,13 +30,32 @@ function Sleeve({ record }: { record: ShelfRecord }) {
 }
 
 export function RecordsTile({ records, count }: { records: ShelfRecord[]; count?: number }) {
+  const compact = useSyncExternalStore(subscribe, () => mobile.matches);
   const [selected, select] = useState(0);
   const record = records[selected];
-  const collection = count ? formatCount(count) + ' records on ' + host : 'Visit ' + host;
-  if (!record) {
+  const total = count ? formatCount(count) + ' records' : '';
+  if (compact || !record) {
     return (
       <section id="records">
-        <TileHeader title="New on the shelf" href={recordWall.linkBaseUrl} linkLabel={collection} />
+        <TileHeader
+          title="New on the shelf"
+          href={recordWall.linkBaseUrl}
+          linkLabel={total || 'Visit ' + host}
+        />
+        {records.length > 0 && (
+          <div className="record-grid">
+            {records.map((release) => (
+              <a
+                key={release.uri_release}
+                href={url(release)}
+                aria-label={recordLabel(release)}
+                title={recordLabel(release)}
+              >
+                <Sleeve record={release} />
+              </a>
+            ))}
+          </div>
+        )}
       </section>
     );
   }
@@ -97,7 +123,7 @@ export function RecordsTile({ records, count }: { records: ShelfRecord[]; count?
           </div>
           <div className="collection-link">
             <a href={recordWall.linkBaseUrl}>
-              {collection} <Out />
+              {total ? total + ' on ' + host : 'Visit ' + host} <Out />
             </a>
           </div>
         </div>

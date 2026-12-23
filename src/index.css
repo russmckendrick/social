@@ -351,6 +351,11 @@
   #records .section {
     margin-bottom: 24px;
   }
+  .record-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 2.5vw, 14px);
+  }
   .controls {
     gap: 10px;
   }
@@ -471,8 +476,7 @@
     width: 60%;
     height: auto;
   }
-  .choices img,
-  .choices .missing-sleeve {
+  :is(.record-grid, .choices) :is(img, .missing-sleeve) {
     aspect-ratio: 1;
     border-radius: 3px;
   }
@@ -571,6 +575,7 @@
     transition: translate 0.18s;
   }
   .shelf img,
+  .record-grid img,
   .choices img {
     outline: 1px solid var(--edge);
     outline-offset: -1px;
@@ -767,48 +772,6 @@
     }
     #records .section {
       margin-bottom: 14px;
-    }
-    .controls {
-      gap: 6px;
-    }
-    .controls button {
-      width: clamp(36px, 10vw, 40px);
-      height: auto;
-      aspect-ratio: 1;
-    }
-    .controls small {
-      font-size: 10px;
-    }
-    .turntable {
-      grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
-      gap: 18px 4%;
-    }
-    .track {
-      display: contents;
-    }
-    .album-info {
-      align-items: center;
-    }
-    .album-info h3 {
-      font-size: clamp(21px, 6.2vw, 32px);
-    }
-    .album-info .long-title {
-      font-size: clamp(17px, 4.9vw, 24px);
-    }
-    .album-info p {
-      margin-top: 6px;
-      font-size: clamp(14px, 3.9vw, 18px);
-    }
-    .choices,
-    .collection-link {
-      grid-column: 1 / -1;
-    }
-    .choices {
-      margin: 0 5px;
-      gap: 10px;
-    }
-    .collection-link {
-      font-size: 14px;
     }
     .page > footer {
       margin-top: 28px;

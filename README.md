@@ -17,7 +17,7 @@ Both Vite servers and Cloudflare Pages use the same feed handler in `server/prox
 ## Content
 
 - Edit `src/config.ts` for the profile, social links, apps, books, GitHub username and feed locations. Books are configured oldest first. Store app icons in `public/apps` or `public/site-icons`.
-- `useMixedContent` loads the blog and record collection independently. The proxy's `view=shelf` response includes the total and the six newest releases. The ordinary proxy still returns the full feed.
+- `useMixedContent` loads the blog and record collection independently. The proxy's `view=shelf` response and direct fallback both exclude albums linked to a parent via `boxset` before counting and selecting the six newest releases. The ordinary proxy still returns the full feed.
 - `useTunes` reads the weekly RSS feed and its namespaced artwork. `useGitHub` loads the profile and featured repositories. The contribution calendar uses `react-github-calendar`.
 - Check keyboard focus, system and manually selected themes, reduced motion, and wide and narrow layouts after visual changes.
 

@@ -10,7 +10,7 @@ Use a centred page up to 1200px wide, with 90% width on desktop and 91% on phone
 - **Social feeds** — Show the service marks in their brand colours at rest. Use white variants for GitHub, Discogs and Medium on charcoal. Separate listening, writing and contact links with short rules on wide screens. Reveal the service name on hover and keyboard focus. End the row with the theme switch.
 - **Lead stories** — Pair the latest blog post and weekly listening feature with a fine vertical rule between them. Give the blog cover more space on desktop. Keep links to the blog and Tunes available if either feed fails.
 - **Apps & tools** — Show every configured app with its own artwork, domain and short description. Keep the icons still. Reveal the outbound arrow on hover and focus.
-- **New on the shelf** — Pair the linked sleeve and partially exposed record with the album title, artist and six selectable covers. Layer the captions in one grid cell so the tallest reserves space at each width. Only the current caption is visible and accessible. Keep a direct russ.fm link even if the feed fails.
+- **New on the shelf** — Show the same six newest releases on desktop and mobile. Count a box set once and skip the albums linked to it. On desktop, pair the linked sleeve and partially exposed record with the album title, artist and six selectable covers. Layer the captions in one grid cell so the tallest reserves space. Keep a direct russ.fm link even if the feed fails.
 - **More writing and GitHub** — Place the next three posts beside the full contribution year, repository count and two featured repositories. Use five shades of grey for the calendar.
 - **Books** — Link each cover directly, newest first. Use the book index when a direct link is missing. The footer carries the credit and source link.
 
@@ -19,7 +19,7 @@ Use a centred page up to 1200px wide, with 90% width on desktop and 91% on phone
 | Above 1050px | Four app columns and one row of book covers. |
 | Up to 1050px | Two app columns and two rows of books. |
 | Up to 820px | Equal lead story columns. Stack more writing and GitHub. |
-| Up to 680px | Wrap social marks to eight per row. Use compact thumbnail and headline rows for both lead stories. Hide app descriptions. Set the album caption beside the vinyl, with all six covers in a row below. |
+| Up to 680px | Wrap social marks to eight per row. Use compact thumbnail and headline rows for both lead stories. Hide app descriptions. Show two rows of three linked sleeves with the collection count in the section heading. |
 
 ## Typography and colour
 
@@ -40,4 +40,4 @@ The first visit follows the operating system. The sun or moon button saves the v
 
 ## Interaction
 
-Keep the blink and nod inside the SVG. The shoulders stay still. Clicking a thumbnail or using the previous and next controls changes the cover, caption and link together. The left and right arrow keys move between focused covers. Preserve visible keyboard focus, accessible names and reduced motion support. Keep styles in Tailwind’s base and components layers.
+Keep the blink and nod inside the SVG. The shoulders stay still. On phones each sleeve opens the album on russ.fm. On desktop the thumbnails and previous and next controls change the cover, caption and link together. The left and right arrow keys move between focused covers. Preserve visible keyboard focus, accessible names and reduced motion support. Keep styles in Tailwind’s base and components layers.

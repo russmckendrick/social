@@ -14,7 +14,15 @@ export function getShelf(input: unknown) {
     throw new Error('Invalid collection');
 
   const records: ShelfRecord[] = [];
+  let count = data.count;
   for (const entry of data.records) {
+    // russ.fm links each album inside a box set to its parent with `boxset`.
+    // Count the parent once and skip the extra entries, even after the shelf fills.
+    if (entry?.boxset != null) {
+      count--;
+      continue;
+    }
+    if (records.length === 6) continue;
     if (
       typeof entry?.uri_release !== 'string' ||
       typeof entry.release_name !== 'string' ||
@@ -28,9 +36,8 @@ export function getShelf(input: unknown) {
       release_artist: entry.release_artist,
       images_uri_release: { medium: typeof medium === 'string' ? medium : '' },
     });
-    if (records.length === 6) break;
   }
-  return { count: data.count, records };
+  return { count, records };
 }
 
 export interface ShelfRecord {

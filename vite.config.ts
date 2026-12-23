@@ -2,6 +2,7 @@
 import { defineConfig, type PreviewServer, type ViteDevServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 import { proxy } from './server/proxy'
 
 function mountProxy(server: ViteDevServer | PreviewServer) {
@@ -17,25 +18,12 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // Keep the entry document runnable even after Pages retires a previous build.
+    viteSingleFile(),
     {
       name: 'cors-proxy',
       configureServer: mountProxy,
       configurePreviewServer: mountProxy,
     }
   ],
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: (id) => {
-          // All third-party code (React, React-DOM, react-icons,
-          // react-github-calendar, …) goes in a single `vendor` chunk so React
-          // is guaranteed to be initialised before any library that consumes
-          // it. Icons are imported by name, so only the ones used are bundled.
-          if (id.includes('node_modules')) {
-            return 'vendor';
-          }
-        }
-      }
-    }
-  }
 })

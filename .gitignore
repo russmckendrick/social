@@ -25,3 +25,5 @@ package-lock.json
 *.sln
 *.sw?
 .claude
+# Cloudflare Pages local emulator
+.wrangler/

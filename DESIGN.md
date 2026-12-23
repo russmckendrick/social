@@ -8,9 +8,9 @@ The named grid areas in `src/index.css` position the tiles rendered by `BentoGri
 
 | Width | Arrangement |
 | --- | --- |
-| Above 920px | Twelve columns. The profile and latest post split the first row 7/5. Social links and the app dock each get a full row. The counts and newest sleeves split 3/3/6. GitHub sits beside Tunes, then writing beside books. |
-| 641–920px | Four columns. The profile, social links and dock each span the board. The post sits beside the records and counts. GitHub, Tunes, writing and books pair up below. |
-| Up to 640px | A single stack with the two counts side by side. Use 94% width, 20px corners and 16px padding. The social strip wraps to seven columns and the dock to four. |
+| Above 920px | Twelve columns. The profile and latest post split the first row 7/5. Social links span the second row. The counts and newest sleeves split 3/3/6. GitHub sits beside Tunes, followed by the full-width app dock, then writing beside books. |
+| 641–920px | Four columns. The profile, social links and dock each span the board. The post sits beside the records and counts. The app dock separates the GitHub and Tunes row from the writing and books row. |
+| Up to 640px | A single stack with the two counts side by side. Use 94% width, 20px corners and 16px padding. The social strip wraps to seven columns. The four-column dock follows Tunes and precedes writing. |
 
 The profile is a container. Its typography, portrait and hand-drawn marks scale together. Keep clear space above the grid so the headphones can break the top edge. The shirt must meet the lower edge. Only the lime backdrop clips the equaliser.
 

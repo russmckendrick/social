@@ -113,10 +113,10 @@ export const siteConfig: SiteConfig = {
     { href: 'https://tokenuse.app/', description: 'AI usage & costs', icon: '/apps/token.png', glow: '#ff7700' },
     { href: 'https://azdocs.cloud/', description: 'Azure inventory', icon: '/apps/az.svg', glow: '#008cff' },
     { href: 'https://sonibar.app/', description: 'Sonos controls', icon: '/apps/soni.png', glow: '#fe441f' },
-    { href: 'https://www.ai-commit.dev/', description: 'Git commits & reviews', icon: '/apps/aic.svg', glow: '#2c98ff' },
-    { href: 'https://www.ssl-toolkit.dev/', description: 'TLS diagnostics', icon: '/apps/ssl.svg', glow: '#de77ef' },
+    { href: 'https://www.ai-commit.dev/', description: 'Git commits & reviews', icon: '/apps/aic.svg', glow: '#66f5cf' },
+    { href: 'https://www.ssl-toolkit.dev/', description: 'TLS diagnostics', icon: '/apps/ssl.svg', glow: '#6c8cff' },
     { href: 'https://terminal-svg.dev/', description: 'Terminal graphics', icon: '/apps/term.svg', glow: '#25dd8f' },
-    { href: 'https://www.russ.tools/', description: 'Developer utilities', icon: '/site-icons/russ-tools.svg', glow: '#6aea66' },
+    { href: 'https://www.russ.tools/', description: 'Developer utilities', icon: '/site-icons/russ-tools.svg', glow: '#ef6435' },
   ],
   sectionOrder: ['links', 'blog', 'books', 'records', 'github'],
   footer: {

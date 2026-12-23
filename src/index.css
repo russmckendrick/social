@@ -88,9 +88,9 @@
     grid-template-areas:
       'hero hero hero hero hero hero hero post post post post post'
       'social social social social social social social social social social social social'
-      'apps apps apps apps apps apps apps apps apps apps apps apps'
       'count count count books books books vinyl vinyl vinyl vinyl vinyl vinyl'
       'github github github github github github tunes tunes tunes tunes tunes tunes'
+      'apps apps apps apps apps apps apps apps apps apps apps apps'
       'writing writing writing writing writing writing library library library library library library';
   }
   .profile {
@@ -266,16 +266,11 @@
     object-fit: contain;
     border-radius: 23%;
   }
-  .projects img[src$='ssl.svg'] {
-    background: #322836;
-    padding: 6px;
-  }
   .projects img[src$='md.svg'] {
     background: #f8f4ec;
   }
   .projects img[src$='russ-tools.svg'] {
-    background: #191c29;
-    padding: 5px;
+    background: #faf6ec;
   }
   .projects span {
     letter-spacing: -0.035em;
@@ -975,9 +970,9 @@
     main {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       grid-template-areas:
-        'hero hero hero hero' 'social social social social' 'apps apps apps apps'
+        'hero hero hero hero' 'social social social social'
         'post post vinyl vinyl' 'post post count books' 'github github tunes tunes'
-        'writing writing library library';
+        'apps apps apps apps' 'writing writing library library';
     }
     .networks {
       flex-wrap: wrap;
@@ -1007,7 +1002,7 @@
       --pad: 16px;
       width: 94%;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas: 'hero hero' 'social social' 'apps apps' 'post post' 'count books' 'vinyl vinyl' 'github github' 'tunes tunes' 'writing writing' 'library library';
+      grid-template-areas: 'hero hero' 'social social' 'post post' 'count books' 'vinyl vinyl' 'github github' 'tunes tunes' 'apps apps' 'writing writing' 'library library';
     }
     h2 {
       font-size: 21px;

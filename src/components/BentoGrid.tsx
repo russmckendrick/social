@@ -24,7 +24,6 @@ export function BentoGrid() {
         <FeaturedPostTile post={posts[0]} loading={loadingPosts} />
       </ErrorBoundary>
       <LinksTile links={author.links} contactHref={contactHref} theme={theme} />
-      <AppsTile />
       <ErrorBoundary label="records">
         <RecordsTile records={records} count={count} loading={loadingRecords} />
       </ErrorBoundary>
@@ -35,6 +34,7 @@ export function BentoGrid() {
       <ErrorBoundary label="tunes">
         <TunesTile />
       </ErrorBoundary>
+      <AppsTile />
       <ErrorBoundary label="blog-posts">
         <PostsTile posts={posts.slice(1)} loading={loadingPosts} />
       </ErrorBoundary>

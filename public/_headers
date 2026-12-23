@@ -2,6 +2,8 @@
   Cache-Control: no-cache, must-revalidate
 /index.html
   Cache-Control: no-cache, must-revalidate
+/social-card.png
+  Cache-Control: no-cache, must-revalidate
 /apps/*
   Cache-Control: no-cache, must-revalidate
 /site-icons/*

@@ -38,6 +38,10 @@ Use Georgia with Times New Roman and serif fallbacks for the name, headlines and
 
 The first visit follows the operating system. The sun or moon button saves the visitor’s choice under `russ.social.theme`. The bootstrap in `index.html` sets the scheme before React paints. `useColorScheme` follows system changes until an explicit choice and keeps the browser colour, calendar and app artwork in sync.
 
+## Link previews and icons
+
+The 1200 × 630 Open Graph and Twitter card pairs the headphones portrait with the name in large serif type on warm paper. Set one short italic caption below a single rule. Keep links, arrows, social icons and other controls off the static card. Render with reduced motion so the portrait stays still with eyes open. Use a closer crop of the same SVG for browser and home-screen icons.
+
 ## Interaction
 
 Keep the blink and nod inside the SVG. The shoulders stay still. On phones each sleeve opens the album on russ.fm. On desktop the thumbnails and previous and next controls change the cover, caption and link together. The left and right arrow keys move between focused covers. Preserve visible keyboard focus, accessible names and reduced motion support. Keep styles in Tailwind’s base and components layers.

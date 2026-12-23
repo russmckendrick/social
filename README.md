@@ -21,6 +21,12 @@ Both Vite servers and Cloudflare Pages use the same feed handler in `server/prox
 - `useTunes` reads the weekly RSS feed and its namespaced artwork. `useGitHub` loads the profile and featured repositories. The contribution calendar uses `react-github-calendar`.
 - Check keyboard focus, system and manually selected themes, reduced motion, and wide and narrow layouts after visual changes.
 
+## Share assets
+
+Run `pnpm run social-assets` after changing the portrait, masthead or social marks. This uses a local installation of Google Chrome and a temporary Vite server to render the share card, favicons and home-screen icons into `public/`. Review and commit the generated files. The production build serves them directly and does not run Chrome.
+
+When changing artwork, update the image version in `index.html` and `public/site.webmanifest` and check the image descriptions.
+
 ## Deployment
 
 `pnpm run deploy` builds the site and deploys to Cloudflare Pages with Wrangler. The GitHub Actions deployment workflow is disabled.

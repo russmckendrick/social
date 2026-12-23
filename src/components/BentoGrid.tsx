@@ -34,7 +34,7 @@ export function BentoGrid() {
       <ErrorBoundary label="tunes">
         <TunesTile />
       </ErrorBoundary>
-      <AppsTile />
+      <AppsTile scheme={theme.scheme} />
       <ErrorBoundary label="blog-posts">
         <PostsTile posts={posts.slice(1)} loading={loadingPosts} />
       </ErrorBoundary>

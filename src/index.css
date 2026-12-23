@@ -266,8 +266,12 @@
     object-fit: contain;
     border-radius: 23%;
   }
-  .projects img[src$='md.svg'] {
-    background: #f8f4ec;
+  .projects img[src$='az.svg'] {
+    background: #faf8f4;
+  }
+  .projects img[src$='token.svg'] {
+    background: var(--tile);
+    padding: clamp(5px, 0.6vw, 9px);
   }
   .projects img[src$='russ-tools.svg'] {
     background: #faf6ec;

@@ -4,9 +4,9 @@ Russ Social is a starting point for Russ McKendrick’s writing, music, apps, bo
 
 ## Layout
 
-Use a centred page up to 1200px wide, with 90% width on desktop and 91% on phones. Separate sections with fine rules and 44px of space, reduced to 28px on phones.
+Use a centred page up to 1200px wide, with 90% width on desktop and 91% on phones. Separate desktop sections with fine rules and 44px of space. On phones use 22px gaps, 2px ink rules between sections and lighter hairlines between items.
 
-- **Masthead** — Set the name beside the animated portrait. Keep russ.cloud and russ.fm together below the name, underlined with outbound arrows. Preserve the SVG’s natural 1552 × 1254 proportions so both shoulders curve down to the rule above the social links. Keep the gaps inside the headphones transparent.
+- **Masthead** — Set the name beside the animated portrait. Keep russ.cloud and russ.fm together below the name, underlined with outbound arrows. Preserve the SVG’s natural 1552 × 1254 proportions so both shoulders curve down to the rule above the social links. On phones, layer the two-line name over the clear space beside the headphones and align both links to the right. Keep the portrait at the full height of the masthead.
 - **Social feeds** — Show the service marks in their brand colours at rest. Use white variants for GitHub, Discogs and Medium on charcoal. Separate listening, writing and contact links with short rules on wide screens. Reveal the service name on hover and keyboard focus. End the row with the theme switch.
 - **Lead stories** — Pair the latest blog post and weekly listening feature with a fine vertical rule between them. Give the blog cover more space on desktop. Keep links to the blog and Tunes available if either feed fails.
 - **Apps & tools** — Show every configured app with its own artwork, domain and short description. Keep the icons still. Reveal the outbound arrow on hover and focus.
@@ -19,7 +19,7 @@ Use a centred page up to 1200px wide, with 90% width on desktop and 91% on phone
 | Above 1050px | Four app columns and one row of book covers. |
 | Up to 1050px | Two app columns and two rows of books. |
 | Up to 820px | Equal lead story columns. Stack more writing and GitHub. |
-| Up to 680px | Wrap social marks to eight per row. Stack the lead stories with a compact listening feature. Hide app descriptions. Put the vinyl picker above its caption. |
+| Up to 680px | Wrap social marks to eight per row. Use compact thumbnail and headline rows for both lead stories. Hide app descriptions. Set the album caption beside the vinyl, with all six covers in a row below. |
 
 ## Typography and colour
 

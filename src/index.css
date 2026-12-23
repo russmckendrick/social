@@ -639,33 +639,42 @@
       width: 91%;
     }
     .page > header {
-      grid-template-columns: 32% minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       padding: 12px 0 18px;
-      column-gap: 4%;
+    }
+    /* Layer the name over the clear space beside the headphones. */
+    .portrait,
+    .identity {
+      grid-area: 1 / 1;
+    }
+    .portrait {
+      width: 49%;
+      /* Align the left shoulder with the rule, allowing for the SVG's transparent margin. */
+      margin-left: -1.55%;
+    }
+    .identity {
+      z-index: 1;
+      justify-self: end;
+      width: min-content;
+      padding-bottom: 2vw;
     }
     h1 {
       font-size: 11.1vw;
     }
     .links {
+      justify-content: flex-end;
       margin-top: 6px;
       font-size: clamp(16px, 4.3vw, 22px);
-      gap: 5vw;
+      gap: 4vw;
     }
     .links a {
       padding-block: 5px;
-    }
-    .identity {
-      padding: 4px 0 16px;
-    }
-    .portrait {
-      width: 116%;
-      max-width: none;
-      margin-left: -3.7%;
     }
     .socials {
       padding: 6px 0;
       justify-content: center;
       flex-wrap: wrap;
+      border-bottom: 2px solid var(--ink);
     }
     .socials > a,
     .socials .scheme {
@@ -679,64 +688,60 @@
     .socials > :nth-child(8)::after {
       right: 0;
     }
-    main {
-      gap: 28px;
+    main,
+    .split {
+      gap: 22px;
     }
     .section {
+      border-top: 2px solid var(--ink);
+      padding-top: 10px;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .section a {
       font-size: 12px;
     }
     h2 {
-      font-size: 25px;
+      font-size: clamp(25px, 6.7vw, 30px);
     }
     .features {
-      grid-template-columns: 1fr;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .features a {
+      display: grid;
+      grid-template-columns: clamp(78px, 25vw, 132px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(12px, 3.6vw, 18px);
     }
     .features a:first-child {
       padding-right: 0;
-      border: 0;
-    }
-    .photo {
-      aspect-ratio: 2;
-    }
-    .features small {
-      margin: 10px 0 4px;
-      font-size: 11px;
+      border-right: 0;
+      padding-bottom: 14px;
     }
     .features a + a {
-      display: grid;
-      grid-template-columns: 28% 1fr;
-      align-items: center;
-      gap: 14px;
-      padding-left: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--line);
     }
-    .features a + a .photo {
-      height: 100%;
-      aspect-ratio: auto;
-      position: relative;
-      min-height: 90px;
+    .photo {
+      aspect-ratio: 1.2;
     }
-    .features a + a img {
-      position: absolute;
-      inset: 0;
-    }
-    .features a + a small {
-      margin: 0 0 4px;
+    .features small {
+      gap: 6px;
+      margin: 0 0 6px;
       font-size: 10px;
       letter-spacing: 0.04em;
     }
-    .features a + a small span {
-      display: none;
+    .features small svg {
+      font-size: 15px;
     }
-    .features a + a small svg {
-      margin-left: auto;
-    }
+    .features h2,
     .features a + a h2 {
-      font-size: 20px;
+      font-size: clamp(19px, 5.3vw, 25px);
+      line-height: 1.08;
+      overflow-wrap: anywhere;
+    }
+    .directory .section {
+      margin-bottom: 2px;
     }
     .apps {
       gap: 0 14px;
@@ -754,48 +759,56 @@
       display: none;
     }
     .stories > a {
-      font-size: 14px;
+      gap: 12px;
+      font-size: clamp(14px, 3.6vw, 16px);
     }
     .shelf > div {
       gap: 4px;
     }
     #records .section {
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
     .controls {
       gap: 6px;
     }
+    .controls button {
+      width: clamp(36px, 10vw, 40px);
+      height: auto;
+      aspect-ratio: 1;
+    }
     .controls small {
       font-size: 10px;
     }
-    .track h3 {
-      font-size: clamp(30px, 8vw, 40px);
-    }
-    .album-info {
-      align-items: start;
-    }
-    .album-info .long-title {
-      font-size: clamp(22px, 6.4vw, 30px);
+    .turntable {
+      grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+      gap: 18px 4%;
     }
     .track {
-      display: flex;
-      flex-direction: column;
+      display: contents;
+    }
+    .album-info {
+      align-items: center;
+    }
+    .album-info h3 {
+      font-size: clamp(21px, 6.2vw, 32px);
+    }
+    .album-info .long-title {
+      font-size: clamp(17px, 4.9vw, 24px);
+    }
+    .album-info p {
+      margin-top: 6px;
+      font-size: clamp(14px, 3.9vw, 18px);
+    }
+    .choices,
+    .collection-link {
+      grid-column: 1 / -1;
     }
     .choices {
-      order: -1;
-      margin: 4px 5px 20px;
+      margin: 0 5px;
+      gap: 10px;
     }
     .collection-link {
-      margin-top: 12px;
-    }
-    .turntable {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-    }
-    .deck {
-      width: 90%;
-      max-width: 420px;
-      margin: auto;
+      font-size: 14px;
     }
     .page > footer {
       margin-top: 28px;
@@ -803,6 +816,12 @@
     }
   }
   @media (max-width: 380px) {
+    .features small span {
+      display: none;
+    }
+    .features small svg {
+      margin-left: auto;
+    }
     #records h2 {
       font-size: 21px;
     }
@@ -811,7 +830,6 @@
     }
     .links {
       font-size: 15px;
-      gap: 4vw;
     }
   }
   @media (prefers-reduced-motion: no-preference) {

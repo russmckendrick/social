@@ -11,20 +11,7 @@ export function ProfileTile() {
   const { name, headline, image, links } = siteConfig.author;
   const [first, ...last] = name.split(' ');
   return (
-    <section
-      className="profile"
-      aria-label={name}
-      onPointerMove={(event) => {
-        if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-          return;
-        const box = event.currentTarget.getBoundingClientRect();
-        event.currentTarget.style.setProperty(
-          '--lean',
-          ((event.clientX - box.left) / box.width - 0.5) * 3 + 'deg',
-        );
-      }}
-      onPointerLeave={(event) => event.currentTarget.style.removeProperty('--lean')}
-    >
+    <section className="profile" aria-label={name}>
       <div className="halo" aria-hidden="true">
         <div className="levels">
           {levels.map((style, i) => (
@@ -50,12 +37,11 @@ export function ProfileTile() {
           ))}
       </div>
       <svg className="flair" viewBox="0 0 800 360" fill="none" aria-hidden="true">
-        <g stroke="#233af2" strokeLinecap="round" strokeWidth="8">
+        <g stroke="#fff" strokeLinecap="round" strokeWidth="8">
           <path d="M488 78l-24 -21M511 61l-7 -33M470 99l-29 -6" />
           <path d="M22 196q154 -29 366 -12q-220 -3 -263 20" strokeWidth="5" transform="translate(20 -8)" />
         </g>
-        <path d="M747 -17q-4 38 -39 46q36 0 47 37q1 -36 37 -48q-40 2 -45 -35Z" fill="#fff" />
-        <path d="M436 231q-5 27 -29 35q29 1 36 26q1 -27 28 -34q-27 -3 -35 -27Z" fill="#233af2" />
+        <path d="M436 231q-5 27 -29 35q29 1 36 26q1 -27 28 -34q-27 -3 -35 -27Z" fill="#fff" />
       </svg>
     </section>
   );

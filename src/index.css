@@ -624,9 +624,6 @@
     bottom: 0;
     border-radius: 0 0 var(--radius);
     z-index: -1;
-    transform-origin: bottom right;
-    transform: skewX(var(--lean, 0deg));
-    transition: transform 0.32s ease-out;
     clip-path: inset(0 0 0 0 round 0 0 var(--radius) 0);
   }
   main .bio {

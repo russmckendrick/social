@@ -34,7 +34,7 @@ The first visit follows the operating system. The sun or moon button saves an ex
 
 ## Components and motion
 
-- **Profile** uses the transparent, self-animated SVG in `public/avatars/russ-headphones-animated.svg`. The blink and nod live inside the SVG. Pointer lean, a drawn underline, stars and equaliser bars live in the page.
+- **Profile** uses the transparent, self-animated SVG in `public/avatars/russ-headphones-animated.svg`. The blink and nod live inside the SVG. Clip the portrait to its dark outer contour without a sticker border. Keep the gaps inside the headphones transparent. The portrait stays fixed as the pointer moves. The page adds equaliser bars and white accents for the underline, rays and lower star.
 - **Find me** groups the social marks, then includes RSS, the feed contact and the theme button. Reveal service names on hover and keyboard focus. Keep accessible names on icon-only controls.
 - **Apps & tools** shows the complete set of product links. Use local artwork, a restrained coloured glow and short descriptions. The active icon lifts and its neighbours grow slightly. Keep the GitHub link separate from the app links.
 - **Latest post and Tunes** use live covers with a bottom gradient, white titles and a cobalt badge. Keep the destination link usable when artwork or feeds are unavailable.

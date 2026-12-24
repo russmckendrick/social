@@ -111,7 +111,7 @@ export const siteConfig: SiteConfig = {
   apps: [
     { href: 'https://russ.md/', description: 'Markdown notes', icon: '/apps/md.svg', darkIcon: '/apps/md-dark.svg' },
     { href: 'https://tokenuse.app/', description: 'AI usage & costs', icon: '/apps/token.svg' },
-    { href: 'https://azdocs.cloud/', description: 'Azure inventory', icon: '/apps/az.svg' },
+    { href: 'https://azdocs.cloud/', description: 'Azure inventory', icon: '/apps/az.svg', darkIcon: '/apps/az-dark.svg' },
     { href: 'https://sonibar.app/', description: 'Sonos controls', icon: '/apps/soni.svg' },
     { href: 'https://www.ai-commit.dev/', description: 'Git commits & reviews', icon: '/apps/aic.svg' },
     { href: 'https://www.ssl-toolkit.dev/', description: 'TLS diagnostics', icon: '/apps/ssl.svg' },

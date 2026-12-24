@@ -40,7 +40,7 @@ The first visit follows the operating system. The sun or moon button saves the v
 
 ## Link previews and icons
 
-The 1200 × 630 Open Graph and Twitter card pairs the headphones portrait with the name in large serif type on warm paper. Set one short italic caption below a single rule. Keep links, arrows, social icons and other controls off the static card. Render with reduced motion so the portrait stays still with eyes open. Use only the head and headphones from the same SVG for browser and home-screen icons.
+The 1200 × 630 Open Graph and Twitter card pairs the headphones portrait with the name in large serif type on warm paper. Set one short italic caption below a single rule. Keep links, arrows, social icons and other controls off the static card. Render with reduced motion so the portrait stays still with eyes open. Use the static head and headphones on a transparent background for browser and home-screen icons. Prefer the SVG favicon and keep transparent ICO and PNG fallbacks.
 
 ## Interaction
 

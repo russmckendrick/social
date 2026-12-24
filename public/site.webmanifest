@@ -4,12 +4,17 @@
   "description": "I build tools, write about tech and buy way too many vinyl records.",
   "icons": [
     {
-      "src": "/android-chrome-192x192.png?v=head-1",
+      "src": "/favicon.svg?v=head-2",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/android-chrome-192x192.png?v=head-2",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/android-chrome-512x512.png?v=head-1",
+      "src": "/android-chrome-512x512.png?v=head-2",
       "sizes": "512x512",
       "type": "image/png"
     }

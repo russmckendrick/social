@@ -28,13 +28,12 @@ const card = `
   }
 `;
 
-// The transparent favicons and opaque home-screen icons share the same portrait crop.
+// Render every fallback from the transparent SVG.
 const icon = `
   h1, p { display: none }
   html, body { background: transparent; overflow: hidden }
   body, header { display: block; width: 100%; margin: 0; height: auto; border: 0 }
   .portrait { display: block; width: 100%; height: auto; margin: 0 }
-  @media (min-width: 180px) { html { background: var(--bg) } }
 `;
 
 // ICO directory entries point at the original PNG bytes for each resolution.
@@ -88,21 +87,27 @@ try {
   assets.set('social-card.png', await page.screenshot());
 
   // Reuse the animation's head clip, leaving the shoulders on the share card.
-  await page.locator('.portrait').evaluate(async img => {
+  const faviconSvg = await page.locator('.portrait').evaluate(async img => {
     const source = await (await fetch(img.src)).text();
     const svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
-    svg.querySelector('g[clip-path="url(#shoulders)"]').remove();
+    const head = svg.querySelector('g[clip-path="url(#head)"]');
+    svg.replaceChildren(svg.querySelector('title'), svg.querySelector('defs'), head);
+    svg.querySelector('title').textContent = 'Russ McKendrick in headphones';
+    svg.querySelectorAll('#shoulders, #leftLid, #rightLid').forEach(node => node.remove());
     svg.setAttribute('viewBox', '326 55 900 900');
     svg.removeAttribute('width');
     svg.removeAttribute('height');
-    svg.classList.add('portrait');
-    img.replaceWith(svg);
+    const markup = new XMLSerializer().serializeToString(svg);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
+    await img.decode();
+    return markup.replace(/>\s+</g, '><') + '\n';
   });
+  assets.set('favicon.svg', faviconSvg);
   await page.addStyleTag({ content: icon });
   const faviconSizes = [];
   for (const size of [16, 32, 48, 180, 192, 512]) {
     await page.setViewportSize({ width: size, height: size });
-    const png = await page.screenshot({ omitBackground: size < 180 });
+    const png = await page.screenshot({ omitBackground: true });
     if (size < 180) faviconSizes.push(png);
     if (size <= 32) assets.set(`favicon-${size}x${size}.png`, png);
     if (size === 180) assets.set('apple-touch-icon.png', png);

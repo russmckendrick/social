@@ -33,7 +33,7 @@ const icon = `
   h1, p { display: none }
   html, body { background: transparent; overflow: hidden }
   body, header { display: block; width: 100%; margin: 0; height: auto; border: 0 }
-  .portrait { width: 142%; max-width: none; margin: -2% 0 0 -21% }
+  .portrait { display: block; width: 100%; height: auto; margin: 0 }
   @media (min-width: 180px) { html { background: var(--bg) } }
 `;
 
@@ -87,6 +87,17 @@ try {
   const assets = new Map();
   assets.set('social-card.png', await page.screenshot());
 
+  // Reuse the animation's head clip, leaving the shoulders on the share card.
+  await page.locator('.portrait').evaluate(async img => {
+    const source = await (await fetch(img.src)).text();
+    const svg = new DOMParser().parseFromString(source, 'image/svg+xml').documentElement;
+    svg.querySelector('g[clip-path="url(#shoulders)"]').remove();
+    svg.setAttribute('viewBox', '326 55 900 900');
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
+    svg.classList.add('portrait');
+    img.replaceWith(svg);
+  });
   await page.addStyleTag({ content: icon });
   const faviconSizes = [];
   for (const size of [16, 32, 48, 180, 192, 512]) {
